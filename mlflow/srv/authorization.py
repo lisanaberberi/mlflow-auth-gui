@@ -43,19 +43,16 @@ def bearer_auth(token) -> Union[Authorization, Response]:
     """Authenticate the request using bearer auth."""
     username = _get_user_email(token)  # Use email is username
     if username is None:
-        return abort(401, "Invalid token")
-    if user := auth.store.get_user(username):
-        data = {"username": user.username, "password": user.password}
-        return Authorization("basic", data)
-    abort(401, "Not registered username")
+        abort(401, "Email not found in token scope")
+    return Authorization("basic", {"username": username})
 
 
 def _get_user_email(access_token):
     at_info = get_access_token_info(access_token)
     if at_info is None:
-        return None
+        abort(401, "Invalid token")
     issuer = at_info.issuer
     user_info = flaat.get_user_infos_from_access_token(access_token, issuer)
     if user_info is None:
-        return None
+        abort(401, "Rejected token")
     return user_info["email"]
