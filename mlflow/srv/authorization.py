@@ -55,4 +55,6 @@ def _get_user_email(access_token):
     user_info = flaat.get_user_infos_from_access_token(access_token, issuer)
     if user_info is None:
         abort(401, "Rejected token")
+    if not user_info.user_info["email_verified"]:
+        abort(401, "Email not verified by identity provider")
     return user_info["email"]
