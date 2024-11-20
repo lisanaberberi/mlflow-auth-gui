@@ -15,18 +15,14 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
 
   web-ui:
-    image: node:22
+    image: nginx:alpine
     restart: always
     volumes:
-      - ./mlflow-oidc-auth/web-ui:/srv
-    working_dir: /srv
+      - ./mlflow-oidc-auth/mlflow-oidc-auth/ui:/usr/share/nginx/html
     networks:
       - mlflow
     ports:
       - "4200:4200"
-    environment:
-      - NODE_ENV=production
-    command: ["ng", "serve", "--host", "0.0.0.0"]
 
   mlflow:
     restart: always
