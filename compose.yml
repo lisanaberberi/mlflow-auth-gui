@@ -14,6 +14,20 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
 
+  web-ui:
+    image: node:22
+    restart: always
+    volumes:
+      - ./mlflow-oidc-auth/web-ui:/srv
+    working_dir: /srv
+    networks:
+      - mlflow
+    ports:
+      - "4200:4200"
+    environment:
+      - NODE_ENV=production
+    command: ["ng", "serve", "--host", "0.0.0.0"]
+
   mlflow:
     restart: always
     build:
@@ -104,7 +118,6 @@ services:
 
 networks:
   mlflow:
-
 #volumes:
 #  user-data:
 #  app-data:
