@@ -1,0 +1,36 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: mlflow",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "mlflow",
+            "args": [
+                "server",
+                "--app-name=oidc-auth",
+                "--workers=1",
+                "--dev",
+            ],
+            "env": {
+                "MLFLOW_HTTP_REQUEST_TIMEOUT": "600",
+                "FLASK_DEBUG": "True",
+                "OIDC_REDIRECT_URI": "http://localhost:5000/callback",
+                "OIDC_DISCOVERY_URL": "https://aai-dev.egi.eu/auth/realms/egi/.well-known/openid-configuration",
+                "OIDC_CLIENT_ID": "testing-001",
+                "OIDC_CLIENT_SECRET": "bdb4c03f8a9bdb3795cf06db17f5b3a02172d99b2f02c6409509709c79d2901c",
+                "OIDC_PROVIDER_DISPLAY_NAME": "Login with EGI",
+                "OIDC_SCOPE": "openid,profile,email,eduperson_entitlement",
+                "OIDC_GROUPS_ATTRIBUTE": "eduperson_entitlement",
+                "OIDC_GROUP_NAME": "urn:mace:egi.eu:group:registry:eosc-performance-admins:role=owner#aai.egi.eu",
+                "OIDC_ADMIN_GROUP_NAME": "urn:mace:egi.eu:group:registry:eosc-performance-admins:role=owner#aai.egi.eu",
+                "OAUTHLIB_INSECURE_TRANSPORT": "True",
+                "LOG_LEVEL": "DEBUG",
+            },
+            "cwd": "${workspaceFolder}/mlflow/srv"
+        }
+    ]
+}
