@@ -1,0 +1,3 @@
+[submodule "mlflow-oidc-auth"]
+	path = mlflow-oidc-auth
+	url = https://github.com/data-platform-hq/mlflow-oidc-auth.git
