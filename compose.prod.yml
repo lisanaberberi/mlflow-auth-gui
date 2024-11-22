@@ -32,11 +32,6 @@ services:
       traefik.http.routers.mlflow.tls: true
       traefik.http.routers.mlflow.tls.certResolver: letsEncrypt
 
-  signup:
-    labels:
-      traefik.http.routers.signup.tls: true
-      traefik.http.routers.signup.tls.certResolver: letsEncrypt
-
   goaccess:
     restart: always
     image: mteamkit/goaccess-service

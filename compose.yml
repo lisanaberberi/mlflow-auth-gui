@@ -56,25 +56,6 @@ services:
       - "traefik.http.middlewares.limit.buffering.maxResponseBodyBytes=12884901888"
       - "traefik.http.middlewares.limit.buffering.memResponseBodyBytes=10485760"
 
-  signup:
-    restart: always
-    build:
-      context: signup
-      target: production
-      args:
-        OIDC_AUTHORITY: ${OIDC_AUTHORITY}
-        OIDC_CLIENT_ID: ${OIDC_CLIENT_ID}
-        OIDC_REDIRECT_URI: https://${DOMAIN}/signup
-        PRIVACY_POLICY_URL: ${PRIVACY_POLICY_URL}
-        TERMS_OF_USE_URL: ${TERMS_OF_USE_URL}
-    env_file: .env
-    networks:
-      - mlflow
-    depends_on:
-      - mlflow
-    labels:
-      - "traefik.http.routers.signup.rule=Host(`${DOMAIN}`) && PathPrefix(`/signup`)"
-
   database:
     image: postgres:latest
     restart: always
