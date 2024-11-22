@@ -2,13 +2,13 @@ services:
   mlflow:
     command:
       - server
-      - --backend-store-uri=postgresql://${DATABASE_USER}:${DATABASE_PASSWORD}@${DATABASE_HOST}:${DATABASE_PORT}/${DATABASE_NAME}
+      # - --backend-store-uri=postgresql://${DATABASE_USER}:${DATABASE_PASSWORD}@${DATABASE_HOST}:${DATABASE_PORT}/${DATABASE_NAME}
       # - --registry-store-uri=<URI>
       # - --default-artifact-root=<URI>
       # - --serve-artifacts
       # - --no-serve-artifacts
       # - --artifacts-only
-      - --artifacts-destination=/mlruns
+      # - --artifacts-destination=/mlruns
       - --host=0.0.0.0
       - --port=5000
       # - --workers=<workers>
@@ -16,7 +16,7 @@ services:
       # - --gunicorn-opts=<gunicorn_opts>
       # - --waitress-opts=<waitress_opts>
       # - --expose-prometheus=<expose_prometheus>
-      - --app-name=basic-auth
+      - --app-name=oidc-auth
       - --dev
     ports:
       - "5000:5000"
