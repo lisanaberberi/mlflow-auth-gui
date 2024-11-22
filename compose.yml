@@ -5,26 +5,18 @@ services:
     networks:
       - mlflow
     command:
+      - "--providers.docker=true"
       - "--entrypoints.web.address=:80"
       - "--entrypoints.mlflow.address=:5000"
-      - "--providers.docker"
-      - "--api.insecure=true"
+      - "--entrypoints.mlflow.http.redirections.entrypoint.to=web"
+      - "--entrypoints.mlflow.http.redirections.entrypoint.scheme=http"
     depends_on:
       - mlflow
     ports:
       - "80:80"
-      - "5000:5000"
       - "8080:8080" # Traefik dashboard
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.redirect-5000.rule=Host(`${DOMAIN}`)"
-      - "traefik.http.routers.redirect-5000.entrypoints=mlflow"
-      - "traefik.http.middlewares.redirect-to-root.redirectregex.regex=^http://localhost:5000/(.*)"
-      - "traefik.http.middlewares.redirect-to-root.redirectregex.replacement=http://localhost/"
-      - "traefik.http.middlewares.redirect-to-root.redirectregex.permanent=true"
-      - "traefik.http.routers.redirect-5000.middlewares=redirect-to-root"
 
   mlflow:
     restart: always
@@ -32,8 +24,8 @@ services:
       context: mlflow
       args:
         MLFLOW_VERSION: ${MLFLOW_VERSION}
-    # depends_on:
-    # - database
+    depends_on:
+      - database
     networks:
       - mlflow
     volumes:
