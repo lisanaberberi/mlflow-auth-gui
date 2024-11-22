@@ -23,6 +23,11 @@ services:
       - mlflow
     ports:
       - "4200:4200"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.web-ui.rule=Host(`${DOMAIN}`) && PathPrefix(`/web-ui`)"
+      - "traefik.http.routers.web-ui.entrypoints=web"
+      - "traefik.http.services.web-ui.loadbalancer.server.port=80"
 
   mlflow:
     restart: always
