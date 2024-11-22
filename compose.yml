@@ -29,9 +29,9 @@ services:
     networks:
       - mlflow
     volumes:
-      - ${MLFLOW_BASE_PATH_LOCAL}/user-data:/var/data/user-data
-      - ${MLFLOW_BASE_PATH_LOCAL}/app-data:/var/data/app-data
-      - ${MLFLOW_BASE_PATH_LOCAL}/mlruns-data:/mlruns
+      # TODO: user-data is not used in the current version of the app
+      - app-data:/var/data/app-data
+      - mlruns:/mlruns
     env_file: .env
     environment:
       - OIDC_REDIRECT_URI=${OIDC_REDIRECT_URI}
@@ -61,7 +61,7 @@ services:
     # non-root user inside container!
     # (host) volume has to belong to "docker" uid:gid (e.g. lxd:docker)
     volumes:
-      - ${MLFLOW_BASE_PATH_LOCAL}/app-data:/var/lib/postgresql/data
+      - app-data:/var/lib/postgresql/data
     env_file: .env
     environment:
       - POSTGRES_DB=${DATABASE_NAME:?DATABASE_NAME is not set}
@@ -85,8 +85,8 @@ services:
       - database
     volumes:
       - ${MLFLOW_BASE_PATH_LOCAL}/backup_db:/backup_files
-      - ${MLFLOW_BASE_PATH_LOCAL}/user-data:/var/data/user-data
-      - ${MLFLOW_BASE_PATH_LOCAL}/app-data:/var/data/app-data
+      - user-data:/var/data/user-data
+      - app-data:/var/data/app-data
     env_file: .env
     networks:
       - mlflow
@@ -98,3 +98,8 @@ services:
 
 networks:
   mlflow:
+
+volumes:
+  user-data:
+  app-data:
+  mlruns:
