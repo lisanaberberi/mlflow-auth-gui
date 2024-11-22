@@ -63,16 +63,3 @@ Please, see our [CONTRIBUTING](CONTRIBUTING.md) description and the [CODE OF CON
 This code is distributed under the Apache 2.0 License. Please, see the [LICENSE](LICENSE) file.
 
 Copyright (c) 2023 - 2024 Karlsruhe Institute of Technology - Scientific Computing Center.
-
-
-
-
-## Notes OIDC-Auth Plugin
-- Angular based, before build containers take into account
- - install nvm and then node 22
- - install angular and yarn: `npm install -g @angular/cli yarn`
- - go to `web-ui` and run `yarn install`
- - change angular.json "budgets": [{"type": "initial", "maximumWarning": "2mb", "maximumError": "3mb" }...]
- - build with `ng build` (maybe also possible with `yarn build`?)
-- Now the `ui` should be ready at "mlflow-oidc-auth/mlflow_oidc_auth/ui"
- - We should be able now to deploy containers with an ngnix server serving the `ui` folder
