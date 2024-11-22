@@ -11,7 +11,6 @@ This web application provides a Web GUI to the [MLflow Authentication API](https
 GUI provides:
 * self-registration of users in MLflow
 * self-registration service requires Authentication via a pre-configured OIDC Provider (e.g. [EGI Check-In](https://docs.egi.eu/users/aai/check-in/))
-* one can limit users eligible for self-registration using `REQUIRED_ENTITLEMENT`
 * created in the MLflow user name is the email address retrieved from the OIDC token (registered email)
 * optionally, the MLflow user credentials are stored in the HashiCorp Vault Secret storage via AI4OS Platform API ([ai4-papi](https://github.com/ai4os/ai4-papi)) 
 * after the user is registered in MLflow, he/she can:
@@ -34,12 +33,6 @@ docker compose configuration is based on [awesome-compose](https://github.com/do
 ### Configuration
 
 Copy `.env.sample` to `.env` and customize the values for your deployment.
-
-Ensure `MLFLOW_USERNAME` & `MLFLOW_PASSWORD` in .env and `admin_username` & `admin_password` in backend/srv/auth_config.ini match.
-
-OR
-
-Once deployed, use e.g. [mlflow_auth](https://codebase.helmholtz.cloud/m-team/ai/mlflow_auth) scripts to update MLflow admin user to match `MLFLOW_USERNAME` & `MLFLOW_PASSWORD`.
 
 If setting up on windows, launch the compose once to create volumes & files, then uncomment `user: postgres` in compose.yml.
 

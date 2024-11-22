@@ -38,9 +38,6 @@ abstract: >-
   * self-registration service requires Authentication via a
   pre-configured OIDC Provider (e.g. EGI Check-In)
 
-  * one can limit users eligible for self-registration using
-  REQUIRED_ENTITLEMENT
-
   * created in the MLflow user name is the email address
   retrieved from the OIDC token (registered email)
 
