@@ -6,31 +6,25 @@ services:
       - mlflow
     command:
       - "--entrypoints.web.address=:80"
+      - "--entrypoints.mlflow.address=:5000"
       - "--providers.docker"
       - "--api.insecure=true"
     depends_on:
-      - web-ui
       - mlflow
     ports:
       - "80:80"
+      - "5000:5000"
       - "8080:8080" # Traefik dashboard
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-
-  web-ui:
-    image: nginx:alpine
-    restart: always
-    volumes:
-      - ./mlflow-oidc-auth/mlflow_oidc_auth/ui:/usr/share/nginx/html
-    networks:
-      - mlflow
-    ports:
-      - "8081:80"
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.web-ui.rule=Host(`${DOMAIN}`) && PathPrefix(`/oidc/ui`)"
-      - "traefik.http.routers.web-ui.entrypoints=web"
-      - "traefik.http.services.web-ui.loadbalancer.server.port=80"
+      - "traefik.http.routers.redirect-5000.rule=Host(`${DOMAIN}`)"
+      - "traefik.http.routers.redirect-5000.entrypoints=mlflow"
+      - "traefik.http.middlewares.redirect-to-root.redirectregex.regex=^http://localhost:5000/(.*)"
+      - "traefik.http.middlewares.redirect-to-root.redirectregex.replacement=http://localhost/"
+      - "traefik.http.middlewares.redirect-to-root.redirectregex.permanent=true"
+      - "traefik.http.routers.redirect-5000.middlewares=redirect-to-root"
 
   mlflow:
     restart: always
@@ -39,7 +33,7 @@ services:
       args:
         MLFLOW_VERSION: ${MLFLOW_VERSION}
     # depends_on:
-      # - database
+    # - database
     networks:
       - mlflow
     volumes:
@@ -63,7 +57,8 @@ services:
     expose:
       - 5000
     labels:
-      - "traefik.http.routers.mlflow.rule=Host(`${DOMAIN}`) && !PathPrefix(`/oidc/ui`) && !PathPrefix(`/${GOACCESS_WEB_ROUTE}`)"
+      - "traefik.enable=true"
+      - "traefik.http.routers.mlflow.rule=Host(`${DOMAIN}`) && !PathPrefix(`/${GOACCESS_WEB_ROUTE}`)"
       - "traefik.http.middlewares.limit.buffering.maxRequestBodyBytes=12884901888"
       - "traefik.http.middlewares.limit.buffering.memRequestBodyBytes=10485760"
       - "traefik.http.middlewares.limit.buffering.maxResponseBodyBytes=12884901888"
@@ -113,4 +108,3 @@ services:
 
 networks:
   mlflow:
-    driver: bridge
