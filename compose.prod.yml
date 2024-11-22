@@ -2,12 +2,14 @@ services:
   reverse-proxy:
     command:
       # for some reason extending does *not* merge command, so I'm pasting these here as well
+      - "--providers.docker=true"
+      - "--entrypoints.websecure.address=:443"
       - "--entrypoints.web.address=:80"
-      - "--providers.docker"
-
       - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
       - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
-      - "--entrypoints.websecure.address=:443"
+      - "--entrypoints.mlflow.address=:5000"
+      - "--entrypoints.mlflow.http.redirections.entrypoint.to=websecure"
+      - "--entrypoints.mlflow.http.redirections.entrypoint.scheme=https"
       - "--certificatesresolvers.letsEncrypt.acme.storage=/etc/traefik/mounted/acme.json"
       - "--certificatesresolvers.letsEncrypt.acme.email=${LETSENCRYPT_EMAIL}"
       - "--certificatesresolvers.letsEncrypt.acme.tlschallenge=true"
@@ -26,8 +28,19 @@ services:
       - --artifacts-destination=/mlruns
       - --host=0.0.0.0
       - --port=5000
-      - --app-name=basic-auth
+      - --app-name=oidc-auth
       - --gunicorn-opts="-t600"
+    environment:
+      - OIDC_REDIRECT_URI=${OIDC_REDIRECT_URI}
+      - OIDC_DISCOVERY_URL=${OIDC_DISCOVERY_URL}
+      - OIDC_CLIENT_ID=${OIDC_CLIENT_ID}
+      - OIDC_CLIENT_SECRET=${OIDC_CLIENT_SECRET}
+      - OIDC_PROVIDER_DISPLAY_NAME=${OIDC_PROVIDER_DISPLAY_NAME}
+      - OIDC_SCOPE=${OIDC_SCOPE}
+      - OIDC_GROUPS_ATTRIBUTE=${OIDC_GROUPS_ATTRIBUTE}
+      - OIDC_GROUP_NAME=${OIDC_GROUP_NAME}
+      - OIDC_ADMIN_GROUP_NAME=${OIDC_ADMIN_GROUP_NAME}
+      - OAUTHLIB_INSECURE_TRANSPORT=False
     labels:
       traefik.http.routers.mlflow.tls: true
       traefik.http.routers.mlflow.tls.certResolver: letsEncrypt
