@@ -2,7 +2,7 @@ FROM node:20 AS builder
 ARG MLFLOW_OIDC_AUTH_VERSION=2.1.0
 RUN apt-get update && \
     apt-get install -y python3 python3-pip python3-build python3-venv python-is-python3 git && \
-    git clone https://github.com/data-platform-hq/mlflow-oidc-auth.git /app
+    git clone https://github.com/TheChristophe/mlflow-oidc-auth /app
 WORKDIR /app
 
 # Fix when maximumError 1mb is fixed
